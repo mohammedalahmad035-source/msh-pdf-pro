@@ -1,0 +1,1 @@
+if(location.protocol.startsWith('http')){var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}

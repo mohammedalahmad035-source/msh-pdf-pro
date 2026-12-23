@@ -1,0 +1,4 @@
+const V='msh-1.0.0-2e05e4b808',P=["a/cmaps.js","a/fonts.js","a/pdfjs.js","a/stdfonts.js","a/wasm.js","app.css","app.js","icon-192.png","icon-512.png","icon-mask.png","icon.svg","./","m.js","manifest.webmanifest"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(P.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('msh-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;e.respondWith(caches.open(V).then(async c=>{const m=await c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true});if(m)return m;const r=await fetch(e.request);if(r.ok&&!r.redirected&&u.pathname.includes('/a/'))c.put(e.request,r.clone());return r}))});
